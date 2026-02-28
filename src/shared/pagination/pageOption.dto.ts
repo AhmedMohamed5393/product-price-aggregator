@@ -1,13 +1,13 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { OrderEnum } from '@shared/enums';
 import { Type } from 'class-transformer';
 import { IsEnum, IsInt, IsOptional, Min } from 'class-validator';
-import { Order } from './orderBy.constant';
 
 export class PageOptionsDto {
-  @ApiPropertyOptional({ enum: Order, default: Order.ASC })
-  @IsEnum(Order)
+  @ApiPropertyOptional({ enum: OrderEnum, default: OrderEnum.DESC })
+  @IsEnum(OrderEnum)
   @IsOptional()
-  readonly order?: Order = Order.ASC;
+  readonly order?: OrderEnum = OrderEnum.DESC;
 
   @ApiPropertyOptional({
     minimum: 1,
@@ -21,17 +21,17 @@ export class PageOptionsDto {
 
   @ApiPropertyOptional({
     minimum: 1,
-    maximum: 10,
-    default: 10,
+    maximum: 20,
+    default: 20,
   })
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @IsOptional()
-  readonly take?: number = 10;
+  readonly limit?: number = 20;
 
   get skip(): number {
-    return (this.page - 1) * this.take;
+    return (this.page - 1) * this.limit;
   }
 
   @IsOptional()

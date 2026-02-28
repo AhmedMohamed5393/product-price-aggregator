@@ -18,3 +18,40 @@ model Log {
 
   @@map("logs")
 }
+
+model Product {
+  id              String         @id @default(uuid()) @db.Uuid
+  provider        String
+  externalId      String         @map("external_id")
+  name            String
+  description     String
+  price           Decimal        @db.Decimal(12, 2)
+  currency        String
+  availability    Boolean
+  providerUpdated DateTime       @map("provider_updated")
+  lastSyncedAt    DateTime       @default(now()) @map("last_synced_at")
+  isStale         Boolean        @default(false) @map("is_stale")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+  priceHistory    ProductHistory[]
+
+  @@unique([provider, externalId])
+  @@index([name])
+  @@index([provider])
+  @@index([availability])
+  @@index([lastSyncedAt])
+  @@map("products")
+}
+
+model ProductHistory {
+  id                String   @id @default(uuid()) @db.Uuid
+  productId         String   @map("product_id") @db.Uuid
+  price             Decimal  @db.Decimal(12, 2)
+  availability      Boolean
+  changedAt         DateTime @default(now()) @map("changed_at")
+  providerUpdatedAt DateTime @map("provider_updated_at")
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, changedAt])
+  @@map("product_history")
+}

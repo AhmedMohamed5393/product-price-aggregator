@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Prisma, Log } from '@prisma/client';
 import { PageOptionsDto } from 'src/shared/pagination/pageOption.dto';
 import { PageMetaDto } from 'src/shared/pagination/page-meta.dto';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from 'prisma';
 
 @Injectable()
 export class LoggingService {
@@ -19,7 +19,7 @@ export class LoggingService {
   }
 
   async findAll(pageOptionsDto: PageOptionsDto) {
-    const take = pageOptionsDto.take ?? 10;
+    const take = pageOptionsDto.limit ?? 10;
     const page = pageOptionsDto.page ?? 1;
     const skip = (page - 1) * take;
 

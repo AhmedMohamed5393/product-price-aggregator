@@ -1,4 +1,4 @@
 export enum OrderEnum {
-  ASEC = 'asc',
+  ASC = 'asc',
   DESC = 'desc',
 }

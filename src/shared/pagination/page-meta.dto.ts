@@ -4,7 +4,7 @@ export class PageMetaDto {
   @ApiProperty()
   readonly page: number;
   @ApiProperty()
-  readonly take: number;
+  readonly limit: number;
   @ApiProperty()
   readonly itemsPerPage: number;
   @ApiProperty()
@@ -17,10 +17,10 @@ export class PageMetaDto {
   readonly hasNextPage: boolean;
   constructor({ pageOptionsDto, total, itemsPerPage }: PageMetaDtoParameters) {
     this.page = pageOptionsDto.page;
-    this.take = pageOptionsDto.take;
+    this.limit = pageOptionsDto.limit;
     this.itemsPerPage = itemsPerPage;
     this.total = total;
-    this.pageCount = Math.ceil(this.total / this.take);
+    this.pageCount = Math.ceil(this.total / this.limit);
     this.hasPreviousPage = this.page > 1;
     this.hasNextPage = this.page < this.pageCount;
   }

@@ -5,6 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    command: sh -c "npm run prisma:migrate:deploy && npm run start:dev"
     ports:
       - "${PORT}:${DOCKER_PORT}"
     depends_on:
